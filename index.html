@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Patents &amp; Business · Darby Desk</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap">
+<div class="line"><span class="mono">Darby Desk &nbsp; / &nbsp; Local research</span><strong id="badge"></strong></div>
+<h1>Patents &amp; Business</h1>
+<p>Compare patent family events with company disclosures. Record what connects them.</p>
+<div class="actions">
+<input hidden type="file" id="file" accept=".csv,.json">
+<button id="open">Open CSV or JSON</button>
+<button id="save">Save full project</button>
+<button id="template">CSV template</button>
+<button id="demo">Reset to example</button>
+</div></div></header>
+<main class="wrap">
+<p id="status" role="status">Fictional records only. Files stay in this tab. Save before closing.</p>
+<details><summary>How to use this desk</summary>
+<p>Open a CSV of facts or a saved JSON project. A successful import replaces this tab’s dataset. Download the header template and see the README for required values. Use one row for each office event or country mention. Verify company IDs yourself.</p>
+<p>Choose a patent event. Only disclosures carrying the same company ID appear beside it. Select a passage and record a reason to mark the pair reviewed. Each pair is unique. To revise it, remove the link and record a new one.</p>
+<p>The cutoff includes facts available and reviews performed through that date. Clear the cutoff to edit links. The full JSON download includes all records, including any hidden by filters. Protect this file like the source material.</p>
+</details>
+<section class="filters" aria-label="Scope">
+<label>Company ID<select id="company"></select></label>
+<label>Patent office<select id="office"></select></label>
+<label>Operating country<select id="country"></select></label>
+<label>Available through<input type="date" id="cutoff"></label>
+<button id="clear">Clear filters</button>
+</section>
+<div id="counts" class="line" aria-live="polite"></div>
+<div class="panes">
+<section><h2>Patent events</h2><div id="patents" class="list"></div></section>
+<section><div class="line"><h2>Company disclosures</h2><span id="partner" class="mono"></span></div><div id="disclosures" class="list"></div></section>
+</div>
+<section class="review"><div class="line"><h2>Review the evidence</h2><span id="pair" class="mono"></span></div>
+<div id="evidence" class="panes"></div><div id="reviewed"></div>
+<form id="review" hidden>
+<label>Reason for connecting the two passages<textarea id="reason" required maxlength="600" rows="2" placeholder="Describe the supporting detail and any uncertainty."></textarea></label>
+<label>Review date<input id="date" required type="date"></label>
+<button>Record review</button>
+</form></section>
+<section><h2>Reviewed pairs in scope</h2><div id="links"></div></section>
+<footer>All links are analyst judgments. A disclosed activity alone cannot establish patent ownership, product use or commercial success. Original documents require independent verification.</footer>
+</main><script src="ledger.js"></script><script src="sample.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+:root{--navy:#142d44;--pine:#106251;--rule:#c6d1d0;--paper:#f8f7f1;color:var(--navy);background:var(--paper);font:16px/1.45 system-ui,sans-serif}
+body{margin:0}.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--navy);color:white;padding:26px 0 32px;border-bottom:5px solid #dfb670}
+.line,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.line{justify-content:space-between}
+.mono{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+header .mono,#badge{color:#f5d69e}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(38px,5vw,64px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:20px 0 6px}
+h2{font-size:30px;margin:0 0 12px}h3{font-size:18px;margin-bottom:7px}
+header p{color:#dce7ec;margin-bottom:22px}
+button,select,input,textarea{border-radius:6px;padding:10px 13px;border:1px solid #aabbbb;color:var(--navy);background:white;min-height:44px;font:inherit;max-width:100%}
+button,summary,select{cursor:pointer}button{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+button:hover{background:#e2f0ea}button:disabled{opacity:.6}
+#open,#review button{background:#ffd795;color:#192f40;border-color:#ffd795}
+#open:hover,#review button:hover{background:#edbd6f}
+:focus-visible{outline:3px solid #cb5724;outline-offset:2px}
+#status{margin:18px 0 8px;overflow-wrap:anywhere}
+details{font-size:15px}summary{color:var(--pine);font-weight:700}details p{margin:8px 0 0;max-width:84ch}
+.filters,#review{display:grid;gap:14px;align-items:end;margin-top:22px;grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+label{font-weight:650;font-size:14px;min-width:0}select,input,textarea{display:block;width:100%;min-width:0;margin-top:5px;font-weight:400;font-size:16px}
+#counts{border-block:1px solid var(--rule);padding:14px 0;margin:18px 0;color:var(--pine);font-weight:650}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.list,#links{max-height:300px;overflow:auto;padding:4px;position:relative}
+.list button,#links button{display:block;width:100%;text-align:left;margin:0 0 7px;font-weight:400}
+.list span,.list strong{display:block}.list span{font-size:13px}.list .mono{font-size:12px;color:var(--pine)}.list strong{margin:3px 0;font-size:17px}
+.list [aria-pressed=true]{background:#e0efe8;box-shadow:inset 4px 0 var(--pine);border-color:var(--pine)}
+.review{background:white;border:1px solid var(--rule);border-radius:10px;padding:22px;margin:22px 0;overflow-wrap:anywhere}
+article p,cite{font-size:14px;color:#41586a}blockquote{margin:16px 0 9px;padding-left:13px;border-left:3px solid #ce9750;white-space:pre-wrap}
+#reviewed p{margin:14px 0 8px;color:var(--pine);font-weight:600}
+#review{grid-template-columns:1fr 200px auto}[hidden]{display:none!important}textarea{resize:vertical}
+footer{margin:24px 0 44px;border-top:1px solid var(--rule);padding-top:18px;font-size:14px}
+@media(max-width:810px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}#review{grid-template-columns:1fr}.panes{gap:14px}}
+@media(max-width:650px){.panes{grid-template-columns:1fr}.list{max-height:245px}.review{padding:15px}.list strong{font-size:16px}.line{gap:6px}.filters{grid-template-columns:1fr}header button{flex-grow:1}}
